@@ -1,0 +1,127 @@
+[
+  {
+    "id": "order_tracking",
+    "category": "Orders",
+    "question": "How can I track my order?",
+    "questions": [
+      "Where is my order?",
+      "How do I check my order status?",
+      "When will my order arrive?",
+      "Track my purchase",
+      "I want to see my order details"
+    ],
+    "answer": "You can view your placed orders from the Orders section after logging in. Open the Orders page to see the payment status, delivery type (if available), estimated delivery information (if available), and delivery address. CARTFORGE does not currently show live courier tracking in the order page."
+  },
+  {
+    "id": "payment_methods",
+    "category": "Payments",
+    "question": "How do I pay for my order?",
+    "questions": [
+      "What payment options are available?",
+      "Can I pay online?",
+      "Is card payment accepted?",
+      "How do I complete checkout?",
+      "How can I pay for products?"
+    ],
+    "answer": "CARTFORGE checkout uses Razorpay for secure online payment. Add products to your cart, proceed to checkout, select or save a delivery address, and choose Pay securely with Razorpay."
+  },
+  {
+    "id": "payment_status",
+    "category": "Payments",
+    "question": "My payment was deducted but the order is not completed. What should I do?",
+    "questions": [
+      "Money debited but order not placed",
+      "Payment successful but order pending",
+      "I paid but cannot see my order",
+      "Razorpay payment problem",
+      "Should I pay again?"
+    ],
+    "answer": "First, check the Orders page after logging in. If the order shows that payment was captured but fulfillment needs review or stock is unavailable, contact the store for fulfillment or refund. Do not pay again for the same captured order."
+  },
+  {
+    "id": "cart",
+    "category": "Cart",
+    "question": "How do I add a product to my cart?",
+    "questions": [
+      "Add item to basket",
+      "How can I buy a product?",
+      "I want to add something to cart",
+      "How to add products"
+    ],
+    "answer": "Open the product from the Products page and select Add to Cart. You can review items and update quantities from the Cart page. Products that are out of stock or restricted to Premium early access cannot be purchased until eligible."
+  },
+  {
+    "id": "address",
+    "category": "Checkout",
+    "question": "How do I save or manage my delivery address?",
+    "questions": [
+      "Can I add a new address?",
+      "Change my shipping address",
+      "Where do I enter my address?",
+      "How many addresses can I save?"
+    ],
+    "answer": "At checkout, you can add or edit a delivery address and set a default address. CARTFORGE currently allows up to 10 saved addresses per account. Enter a valid 10-digit Indian mobile number and 6-digit PIN code."
+  },
+  {
+    "id": "shipping",
+    "category": "Delivery",
+    "question": "Is there a shipping fee?",
+    "questions": [
+      "How much is delivery charge?",
+      "Is shipping free?",
+      "Do I need to pay extra for delivery?",
+      "What is the delivery cost?",
+      "Is delivery free?",
+      "Do you charge for shipping?"
+    ],
+    "answer": "The current checkout page displays a shipping fee of \u20b90 (no shipping fee configured). Delivery type and estimated delivery information may be shown for eligible orders."
+  },
+  {
+    "id": "returns",
+    "category": "Returns",
+    "question": "What is the return or refund policy?",
+    "questions": [
+      "Can I return a product?",
+      "How do I get a refund?",
+      "I received a damaged item",
+      "How to replace my order"
+    ],
+    "answer": "A detailed return and refund policy is not currently specified in the available CARTFORGE pages. Please contact the store directly for help with a return, replacement, or refund request."
+  },
+  {
+    "id": "express",
+    "category": "CARTFORGE Express",
+    "question": "What is CARTFORGE Express?",
+    "questions": [
+      "Tell me about premium subscription",
+      "What are Express benefits?",
+      "How can I become a premium member?",
+      "Does Express give discounts?"
+    ],
+    "answer": "CARTFORGE Express is the site's paid subscription. The current product logic provides active subscribers a 5% discount on products marked for Premium discount and access to products marked for Premium early access. Check the CARTFORGE Express page for current subscription details."
+  },
+  {
+    "id": "account",
+    "category": "Account",
+    "question": "How do I create an account or log in?",
+    "questions": [
+      "I am new here how to register",
+      "How can I sign up?",
+      "Forgot how to login",
+      "How do I access my account?"
+    ],
+    "answer": "Use Signup to create a CARTFORGE account or Login if you already have one. After logging in, you can access account features such as your profile, orders, and saved checkout addresses."
+  },
+  {
+    "id": "stock",
+    "category": "Products",
+    "question": "Why can't I purchase a product?",
+    "questions": [
+      "Product is unavailable",
+      "Why is add to cart disabled?",
+      "It says out of stock",
+      "Why is this item locked?"
+    ],
+    "answer": "A product may be unavailable because its stock is zero, it has been archived, or it is marked for CARTFORGE Express early access before its public release. Premium early-access products require an active Express subscription until their public release."
+  }
+]

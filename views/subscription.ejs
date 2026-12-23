@@ -1,0 +1,45 @@
+<%- include('partials/head', { title: 'CARTFORGE Express' }) %>
+<%- include('partials/header', { user }) %>
+<main class="max-w-3xl mx-auto px-5 py-10">
+  <h1 class="text-3xl font-bold mb-3">CARTFORGE Express</h1>
+  <p class="text-gray-600 mb-7">Express delivery for eligible orders, with an estimated 2–3 day delivery window.</p>
+  <section class="border rounded-xl p-6 mb-7">
+    <h2 class="text-xl font-semibold mb-3">Premium Dashboard</h2>
+    <p class="font-semibold"><%= user.username %> <% if (active) { %><span class="bg-gray-900 text-white rounded-full px-2 py-0.5 text-xs">★ Premium</span><% } %></p>
+    <p class="mt-3">Remaining days: <%= remainingDays %></p>
+    <p class="mt-2">Total Premium savings: ₹<%= totalSavings.toLocaleString('en-IN') %></p>
+    <p class="text-sm text-gray-600 mt-2">Savings come from paid, fulfilled product orders at their saved purchase prices. Repeated payment verification does not add savings.</p>
+    <ul class="list-disc pl-5 mt-4 space-y-2 text-sm">
+      <li>5% off seller-selected products while membership is active.</li>
+      <li>Access to Premium Early Access products before their public release.</li>
+      <li>Estimated 2–3 day express delivery to supported PIN codes.</li>
+    </ul>
+    <p class="text-sm text-gray-600 mt-3">Benefits require active membership and stop when it expires. Existing product orders keep their confirmed price.</p>
+  </section>
+  <section class="border rounded-xl p-7 mb-7">
+    <h2 class="text-3xl font-bold mb-3">₹99<span class="text-base font-normal text-gray-600"> / month</span></h2>
+    <p class="mb-4">A 30-day prepaid plan with manual renewal. No automatic recurring charges.</p>
+    <p class="font-semibold">Status: <%= active ? 'Active' : 'Inactive' %></p>
+    <p class="mt-2">Start date: <%= subscription && subscription.startedAt ? new Date(subscription.startedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'Not started' %></p>
+    <p class="mt-2">Expiry date: <%= subscription && subscription.expiresAt ? new Date(subscription.expiresAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'Not started' %></p>
+    <p class="text-sm text-gray-600 mt-4">Renewal adds 30 days to an active plan's expiry. For an expired plan, 30 days start after verified payment.</p>
+    <button id="subscribe-button" class="bg-gray-900 text-white rounded px-6 py-3 mt-6"><%= active ? 'Renew for ₹99' : 'Subscribe for ₹99' %></button>
+    <input type="hidden" id="subscription-csrf" value="<%= csrfToken %>">
+    <p id="subscription-message" role="status" class="mt-4"></p>
+  </section>
+  <section class="border rounded-xl p-6 mb-7">
+    <h2 class="text-xl font-semibold mb-3">Delivery eligibility</h2>
+    <% if (pincodes.length) { %><p>Currently supported PIN codes: <%= pincodes.join(', ') %>.</p><% } else { %><p>Express delivery is not currently available in any PIN code. Please wait for service availability before subscribing.</p><% } %>
+    <p class="text-gray-600 text-sm mt-3">An active plan and a supported delivery PIN code are required when an order is created. Other orders use standard delivery. The 2–3 day window is an estimate, not a guarantee; stock, courier coverage, holidays and local conditions may affect delivery. Existing orders are unchanged.</p>
+  </section>
+  <h2 class="text-xl font-semibold mb-4">Subscription payments</h2>
+  <p class="text-sm text-gray-600 mb-4">If payment was interrupted or captured without activation, use Check payment before paying again. Unpaid, failed and cancelled attempts never activate your plan.</p>
+  <% const purchases = subscription ? subscription.purchases.slice().reverse() : []; %>
+  <% purchases.forEach(purchase => { %><div class="border-b py-4 flex flex-wrap gap-3 items-center text-sm">
+    <span><%= purchase.razorpayOrderId %></span><span>₹<%= purchase.amount / 100 %></span><span><%= purchase.status === 'paid' ? 'Paid' : 'Unverified / unpaid' %></span>
+    <% if (purchase.status === 'pending') { %><button class="border rounded px-3 py-2 check-subscription-payment" data-order-id="<%= purchase.razorpayOrderId %>">Check payment</button><% } %>
+  </div><% }) %>
+</main>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="/subscription.js"></script>
+<%- include('partials/footer') %>

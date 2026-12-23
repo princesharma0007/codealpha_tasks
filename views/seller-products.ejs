@@ -1,0 +1,15 @@
+<%- include('partials/head', { title: 'Manage Products' }) %>
+<%- include('partials/seller-nav') %>
+<main class="max-w-6xl mx-auto px-5 py-10">
+  <div class="flex items-center justify-between mb-7"><h1 class="text-3xl font-bold">Products</h1><a class="bg-gray-900 text-white rounded px-4 py-3" href="/seller/products/new">Add Product</a></div>
+  <p class="text-sm text-gray-600 mb-5">Delete archives the product, hides it from browsing, and sets stock to zero. Existing order records are retained.</p>
+  <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-gray-50"><tr><th class="p-3">Product</th><th>Category</th><th>Price (INR)</th><th>Stock</th><th>Actions</th></tr></thead><tbody>
+    <% products.forEach(product => { %><tr class="border-b"><td class="p-3"><img src="<%= product.image %>" alt="" class="w-16 h-16 object-contain inline-block mr-3"><%= product.name %></td><td><%= product.category %></td><td>₹<%= (product.price || 0).toLocaleString('en-IN') %></td><td><%= product.stock %></td><td>
+      <a class="underline" href="/seller/products/<%= product._id %>/edit">Edit</a>
+      <form class="inline-block ml-4" method="post" action="/seller/products/<%= product._id %>/delete" data-confirm="Archive this product?">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="underline text-red-700">Delete</button>
+      </form>
+    </td></tr><% }) %>
+  </tbody></table></div>
+  <% if (!products.length) { %><p class="py-5">No products.</p><% } %>
+</main><script src="/seller.js"></script></body></html>

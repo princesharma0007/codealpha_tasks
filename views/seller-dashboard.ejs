@@ -1,0 +1,19 @@
+<%- include('partials/head', { title: 'Seller Dashboard' }) %>
+<%- include('partials/seller-nav') %>
+<main class="max-w-6xl mx-auto px-5 py-10">
+  <h1 class="text-3xl font-bold mb-7">Seller Dashboard</h1>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+    <% const metrics = [['Total Products', totalProducts], ['Paid Orders', totalPaidOrders], ['Product Revenue', '₹' + totalRevenue.toLocaleString('en-IN')], ['Low Stock (below 5)', lowStock], ['Out of Stock', outOfStock]]; %>
+    <% metrics.forEach(([label, value]) => { %>
+      <section class="border rounded-xl p-5"><h2 class="text-sm text-gray-600"><%= label %></h2><p class="text-2xl font-bold mt-3"><%= value %></p></section>
+    <% }) %>
+  </div>
+  <p class="text-sm text-gray-600 mb-6">Revenue includes only paid product orders, in rupees. Express subscription purchases are excluded.</p>
+  <div class="flex gap-4 mb-8"><a class="bg-gray-900 text-white rounded px-5 py-3" href="/seller/products/new">Add Product</a><a class="border rounded px-5 py-3" href="/seller/analytics">View Sales Analytics</a></div>
+  <h2 class="text-xl font-semibold mb-4">Recent Orders</h2>
+  <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-gray-50"><tr><th class="p-3">Order</th><th>Date</th><th>Payment status</th><th>Amount (INR)</th></tr></thead><tbody>
+    <% recentOrders.forEach(order => { %><tr class="border-b"><td class="p-3"><%= order._id %></td><td><%= new Date(order.createdAt).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' }) %></td><td><%= order.status %></td><td>₹<%= (order.amount / 100).toLocaleString('en-IN') %></td></tr><% }) %>
+  </tbody></table></div>
+  <% if (!recentOrders.length) { %><p class="py-5 text-gray-500">No product orders yet.</p><% } %>
+  <p class="mt-8 text-sm text-gray-600">Inventory note: the current product checkout does not automatically deduct stock. Monitor stock manually; concurrent orders may oversell.</p>
+</main></body></html>

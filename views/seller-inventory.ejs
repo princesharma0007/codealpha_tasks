@@ -1,0 +1,18 @@
+<%- include('partials/head', { title: 'Inventory Management' }) %>
+<%- include('partials/seller-nav') %>
+<main class="max-w-6xl mx-auto px-5 py-10">
+  <h1 class="text-3xl font-bold mb-6">Inventory Management</h1>
+  <p class="border rounded p-4 mb-6">Products: <%= summary.products %> · Units in stock: <%= summary.units %> · Low stock (below 5): <%= summary.low %> · Out of stock: <%= summary.out %></p>
+  <form class="flex flex-wrap gap-3 mb-6" method="get" action="/seller/inventory">
+    <label class="sr-only" for="search">Search product name</label><input id="search" class="border rounded p-3" name="search" placeholder="Search product name" maxlength="150" value="<%= search %>">
+    <label class="sr-only" for="availability">Availability</label><select id="availability" class="border rounded p-3" name="availability">
+      <% [['', 'All stock'], ['available', 'In stock'], ['low', 'Low stock (below 5)'], ['out', 'Out of stock']].forEach(([value, label]) => { %><option value="<%= value %>" <%= availability === value ? 'selected' : '' %>><%= label %></option><% }) %>
+    </select><button class="bg-gray-900 text-white rounded px-5">Search</button>
+  </form>
+  <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-gray-50"><tr><th class="p-3">Product</th><th>Current stock</th><th>Availability</th><th>Update quantity</th></tr></thead><tbody>
+    <% products.forEach(product => { %><tr class="border-b"><td class="p-3"><%= product.name %></td><td><%= product.stock %></td><td><%= product.stock <= 0 ? 'Out of stock' : product.stock < 5 ? 'Low stock' : 'In stock' %></td><td><form class="flex gap-2 py-3" method="post" action="/seller/inventory/<%= product._id %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input aria-label="Stock for <%= product.name %>" class="border rounded p-2 w-24" name="stock" type="number" min="0" max="1000000" step="1" value="<%= product.stock %>" required><button class="bg-gray-900 text-white rounded px-3">Update</button>
+    </form></td></tr><% }) %>
+  </tbody></table></div>
+  <p class="mt-6 text-sm text-gray-600">Stock is managed manually. Existing checkout validates stock but does not reserve or deduct it automatically. This page does not prevent overselling.</p>
+</main></body></html>

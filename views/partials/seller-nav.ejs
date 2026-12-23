@@ -1,0 +1,13 @@
+<nav class="border-b bg-gray-50">
+  <div class="max-w-6xl mx-auto px-5 py-4 flex flex-wrap gap-5 items-center text-sm">
+    <a href="/seller/dashboard" class="font-bold">CARTFORGE Seller</a>
+    <a href="/seller/products" class="underline">Products</a>
+    <a href="/seller/inventory" class="underline">Inventory</a>
+    <a href="/seller/analytics" class="underline">Sales Analytics</a>
+    <a href="/dashboard" class="underline">Store</a>
+    <form method="post" action="/seller/logout" class="ml-auto">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="border border-gray-900 rounded px-4 py-2">Seller logout</button>
+    </form>
+  </div>
+</nav>

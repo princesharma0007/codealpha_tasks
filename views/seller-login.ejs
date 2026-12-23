@@ -1,0 +1,14 @@
+<%- include('partials/head', { title: 'Seller Login' }) %>
+<main class="max-w-md mx-auto px-5 py-16">
+  <a href="/dashboard" class="underline text-sm">← Back to CARTFORGE</a>
+  <h1 class="text-3xl font-bold mt-8 mb-3">Seller Login</h1>
+  <p class="text-gray-600 mb-6">Access for the store's master seller only. Customer accounts cannot sign in here.</p>
+  <% if (message) { %><p role="alert" class="border rounded p-3 mb-4"><%= message %></p><% } %>
+  <form method="post" action="/seller/login" class="grid gap-4">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Seller username<input class="block border rounded w-full p-3 mt-1" name="username" autocomplete="username" maxlength="50" required></label>
+    <label>Password<input class="block border rounded w-full p-3 mt-1" name="password" type="password" autocomplete="current-password" maxlength="72" required></label>
+    <button class="bg-gray-900 text-white rounded py-3">Login as seller</button>
+  </form>
+</main>
+</body></html>
